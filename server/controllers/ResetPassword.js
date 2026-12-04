@@ -25,7 +25,12 @@ exports.resetPasswordToken = async (req, res) => {
 		);
 		console.log("DETAILS", updatedDetails);
 
-		const url = `http://localhost:3000/update-password/${token}`;
+		const frontendUrl =
+			process.env.FRONTEND_URL ||
+			(process.env.VERCEL_URL
+				? `https://${process.env.VERCEL_URL}`
+				: "http://localhost:3000");
+		const url = `${frontendUrl.replace(/\/$/, "")}/update-password/${token}`;
 
 		await mailSender(
 			email,

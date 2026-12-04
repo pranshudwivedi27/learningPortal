@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# learningPortal
-=======
-
-# StudyNotion - EdTech Platform
+# StudyNotion - learningPortal
 :rocket: 
 
 
@@ -117,12 +113,36 @@ For detailed API documentation and endpoints, refer to the [API Documentation](/
 
 ## Configuration
 
-1. Set up a MongoDB database and obtain the connection URL.
-2. Create a `.env` file in the root directory with the following environment variables:
+For local development, create `server/.env` with the backend environment variables below. Do not commit this file.
+
+For Vercel, add the backend variables in **Project Settings → Environment Variables**. Also add `REACT_APP_RAZORPAY_KEY` for the frontend build.
+
+Backend variables:
+
    ```
-   MONGODB_URI=<your-mongodb-connection-url>
+   MONGODB_URL=<your-mongodb-connection-url>
    JWT_SECRET=<your-jwt-secret-key>
+   CLOUD_NAME=<your-cloudinary-cloud-name>
+   API_KEY=<your-cloudinary-api-key>
+   API_SECRET=<your-cloudinary-api-secret>
+   FOLDER_NAME=<your-cloudinary-folder>
+   RAZORPAY_KEY=<your-razorpay-key-id>
+   RAZORPAY_SECRET=<your-razorpay-key-secret>
+   MAIL_HOST=<your-smtp-host>
+   MAIL_PORT=<your-smtp-port>
+   MAIL_USER=<your-smtp-user>
+   MAIL_PASS=<your-smtp-password>
+   EMAIL_FROM=<sender-name>
+   FRONTEND_URL=<your-https-vercel-domain>
    ```
+
+`FRONTEND_URL` is used for password-reset links and should be the deployed site URL. `REACT_APP_RAZORPAY_KEY` is a public Razorpay key ID; never expose the secret.
+
+## Vercel Deployment
+
+Import the repository into Vercel with the repository root as the project root. The root `vercel.json` builds the React app, routes `/api/*` requests to the Express function, and falls back to the React app for client-side routes. Add the environment variables above before deploying.
+
+Vercel Functions have request-body limits, so large course video uploads may exceed the limit. For production video uploads, upload directly from the browser to Cloudinary or host the Express API on a service suited to larger uploads.
 
 ## Usage
 
@@ -131,7 +151,3 @@ For detailed API documentation and endpoints, refer to the [API Documentation](/
 3. Start the React development server: `npm start`
 
 Access the application in your browser at `http://localhost:3000`.
-
-
-
->>>>>>> origin/master

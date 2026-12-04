@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const app = express();
 
@@ -11,24 +13,26 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const { cloudinaryConnect } = require("./config/cloudinary");
 const fileUpload = require("express-fileupload");
-const dotenv = require("dotenv");
-const path = require("path");
 
-dotenv.config();
 const PORT = process.env.PORT || 4000;
-
-// Database connection
-database.connect();
 
 // Middleware
 app.use(express.json());
 app.use(cookieParser());
 app.use(
 	cors({
-		origin: "http://localhost:3000",
+		origin: process.env.FRONTEND_URL || "http://localhost:3000",
 		credentials: true,
 	})
 );
+app.use(async (req, res, next) => {
+	try {
+		await database.connect();
+		next();
+	} catch (error) {
+		next(error);
+	}
+});
 
 app.use(
 	fileUpload({
@@ -54,7 +58,10 @@ app.get("/", (req, res) => {
 	});
 });
 
-// server started
-app.listen(PORT, () => {
-	console.log(`App is running at ${PORT}`);
-});
+if (require.main === module) {
+	app.listen(PORT, () => {
+		console.log(`App is running at ${PORT}`);
+	});
+}
+
+module.exports = app;

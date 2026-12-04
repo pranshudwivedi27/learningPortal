@@ -1,4 +1,5 @@
-const BASE_URL = "http://localhost:4000/api/v1"
+const API_ORIGIN = (process.env.REACT_APP_API_BASE_URL || "").replace(/\/$/, "")
+const BASE_URL = `${API_ORIGIN}/api/v1`
 
 // AUTH ENDPOINTS
 export const endpoints = {
